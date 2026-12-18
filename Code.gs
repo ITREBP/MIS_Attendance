@@ -2610,10 +2610,10 @@ function updateBatchHours(date, classSection, category, hours, username, recId =
     if (!isRealYMD_(date)) throw new Error('Invalid date: ' + date + '. Use a real yyyy-MM-dd date.');
     const todayStr_ = Utilities.formatDate(new Date(), 'Asia/Karachi', 'yyyy-MM-dd');
     if (date > todayStr_) throw new Error('Future dates cannot be updated.');
-    if (date < todayStr_) {
-      const allowed = checkPreviousDatePermission(username, date, 'Normal', classSection, schoolRecId);
-      if (!allowed) throw new Error('You do not have permission to change hours for this previous date. Please request a new permission from the administrator.');
-    }
+    // v5.11.1 (2026-12-18): no previous-date permission for batch update —
+    // canUpdateBatchHours is the designation (same as canSetupHours for
+    // setup rows). Marking a previous date still needs the permission.
+    // The period lock, when built, will govern locked periods.
     requirePermissionFlag_(username, 'canUpdateBatchHours');
     validateHoursValue_(hours, 'normal');
     validateCategoryForClass_(category, 'normal', classSection);
